@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management - Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button.google {
+            background: #DB4437;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Employee Management Login</h2>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <button class="google" onclick="googleLogin()">Login with Google</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.11/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } 
+        from "https://www.gstatic.com/firebasejs/9.6.11/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIoHic0L28oUaa5ENtcdFhwKISyK7K5is",
+            authDomain: "employee-eff4d.firebaseapp.com",
+            databaseURL: "https://employee-eff4d-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "employee-eff4d",
+            storageBucket: "employee-eff4d.appspot.com",
+            messagingSenderId: "502652160050",
+            appId: "1:502652160050:web:4ba5d78763e7f28098942b",
+            measurementId: "G-36XMRE120K"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        window.login = function () {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            signInWithEmailAndPassword(auth, email, password)
+                .then(userCredential => {
+                    alert("Login successful: " + userCredential.user.email);
+                    // window.location.href = "dashboard.html";
+                })
+                .catch(error => {
+                    alert(error.message);
+                });
+        }
+
+        window.googleLogin = function () {
+            signInWithPopup(auth, provider)
+                .then(result => {
+                    alert("Google login successful: " + result.user.email);
+                    // window.location.href = "dashboard.html";
+                })
+                .catch(error => {
+                    alert(error.message);
+                });
+        }
+    </script>
+</body>
+</html>

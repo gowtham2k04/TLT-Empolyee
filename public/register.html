@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employee Management - Register</title>
+</head>
+<body>
+  <h2>Register New User</h2>
+  <input type="email" id="email" placeholder="Email" />
+  <input type="password" id="password" placeholder="Password" />
+  <input type="text" id="fullname" placeholder="Full Name" />
+  <button onclick="register()">Register</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.11/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.6.11/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDIoHic0L28oUaa5ENtcdFhwKISyK7K5is",
+      authDomain: "employee-eff4d.firebaseapp.com",
+      projectId: "employee-eff4d",
+      storageBucket: "employee-eff4d.appspot.com",
+      messagingSenderId: "502652160050",
+      appId: "1:502652160050:web:4ba5d78763e7f28098942b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    window.register = function () {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const fullname = document.getElementById("fullname").value;
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          alert("Registered successfully!");
+          // Optionally redirect to login page here
+          window.location.href = "login.html";
+        })
+        .catch((error) => {
+          alert(error.message);
+        });
+    };
+  </script>
+</body>
+</html>
